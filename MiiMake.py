@@ -1,6 +1,7 @@
 class Mii:
-    def __init__(self, name, fav_color):
+    def __init__(self, name, gender, fav_color):
         self.name = name
+        self.gender = gender
         self.fav_color = fav_color
 
 
@@ -22,7 +23,16 @@ class Eyebrows(Hair):
         super.__init__(color)
         self.shape = shape
         self.height = height
-        
+        self.separation = separation
+        self.rotation = rotation
+        self.size = size
+        self.thickness = thickness
+
+class Glasses(Mii):
+    def __init__(self, style, height, fav_color):
+        super().__init__(fav_color)
+        self.style = style
+        self.height = height
 
 class Body(Mii):
     def __init__(self, height, weight):

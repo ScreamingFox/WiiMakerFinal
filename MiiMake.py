@@ -1,3 +1,5 @@
+import csv;
+
 class Mii:
     def __init__(self, name, gender, fav_color, color):
         self.name = name
@@ -70,6 +72,7 @@ class Body(Mii):
     def __init__(self, height, weight):
         self.height = height
         self.weight = weight
+
 
 
 

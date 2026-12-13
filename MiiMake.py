@@ -74,15 +74,70 @@ class Body(Mii):
         self.weight = weight
 
 
+#MII MAKER CLASS
+
+class Mii:
+    def __init__(self, name, gender, fav_color, color):
+        self.name = name
+        self.gender = gender
+        self.fav_color = fav_color
+        self.color = color
+
+        self.head = None
+        self.hair = None
+        self.eyebrows = None
+        self.mouth = None
+        self.glasses = None
+        self.mustache = None
+        self.beard = None
+        self.body = None
 
 
-def get_mii_data():
-    try:
-        x = int(input("enter a number: "))
-        x = x - 2
-        print(x)
-    except ValueError:
-        print("error")
+def load_rows(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
 
 
-get_mii_data()
+def rows_for(rows, part_name):
+    result = []
+    for row in rows:
+        if row['part'] == part_name:
+            result.append(row)
+    return result
+
+
+def make_head(row):
+    return Head(row['shape'], row["color"])
+
+def make_hair(row):
+    return Hair(row['shape'], row["color"])
+
+def make_eyebrows(row):
+    return Eyebrows(row["styke"], row["color"])
+
+def make_eyes(row):
+    return Eyes(row['style'], row['color'])
+
+def make_mouth(row):
+    return Mouth(row["style"])
+
+def make_glasses(row):
+    return Mouth(row['style'])
+
+def make_mustache(row):
+    return Mustache(row['style'], row['color'])
+
+def make_beard(row):
+    return Beard(row['style'], row['color'])
+
+def make_body(row):
+    return Body(int(row['height']), int(row['weight']))
+
+
+
+def choose(rows, part_name, make_function, allow_none=False):
+    options = rows_for(rows, part_name)
+
+
+
+

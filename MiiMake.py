@@ -137,7 +137,57 @@ def make_body(row):
 
 def choose(rows, part_name, make_function, allow_none=False):
     options = rows_for(rows, part_name)
+    if len(options) == 0:
+        print("  (no options for " + part_name + ")")
+        return None
+
+    print()
+    print(part_name.upper())
+    for i in range(len(options)):
+        row = options[i]
+        label = row.get("style") or row.get("shape") or "?"
+        print("  " + str(i + 1) + ". " + label)
+    if allow_none:
+        print("  0. (none)")
+
+    while True:
+        answer = input("Pick " + part_name + ": ")
+        try:
+            number = int(answer)
+        except ValueError:
+            print("  Please type a number.")
+            continue
+
+        if number == 0 and allow_none:
+            return None
+        if 1 <= number <= len(options):
+            row = options[number - 1]
+            return make_function(row)
+
+        print("  Not a valid choice.")
+
+def build_mii(path):
+    rows = load_rows(path)
+
+    name = input("What is the Mii's name? ")
+    mii = Mii(name)
+
+    mii.head     = choose(rows, "head",     make_head)
+    mii.hair     = choose(rows, "hair",     make_hair)
+    mii.eyebrows = choose(rows, "eyebrows", make_eyebrows)
+    mii.mouth    = choose(rows, "mouth",    make_mouth)
+    mii.glasses  = choose(rows, "glasses",  make_glasses,  allow_none=True)
+    mii.mustache = choose(rows, "mustache", make_mustache, allow_none=True)
+    mii.beard    = choose(rows, "beard",    make_beard,    allow_none=True)
+    mii.body     = choose(rows, "body",     make_body)
+    return mii
 
 
+def show_mii(mii):
+    print()
+    print('Mii name:', mii.name)
+    print('head', mii.head)
 
 
+mii = build_mii('miiData.csv')
+show_mii(mii)

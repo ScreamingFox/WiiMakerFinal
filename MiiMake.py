@@ -113,7 +113,7 @@ def make_hair(row):
     return Hair(row['shape'], row["color"])
 
 def make_eyebrows(row):
-    return Eyebrows(row["styke"], row["color"])
+    return Eyebrows(row["style"], row["color"])
 
 def make_eyes(row):
     return Eyes(row['style'], row['color'])

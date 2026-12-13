@@ -1,13 +1,26 @@
 import csv;
 
+#MII MAKER CLASS
+
 class Mii:
     def __init__(self, name, gender, fav_color, color):
         self.name = name
         self.gender = gender
         self.fav_color = fav_color
         self.color = color
+
+        self.head = None
+        self.hair = None
+        self.eyebrows = None
+        self.mouth = None
+        self.glasses = None
+        self.mustache = None
+        self.beard = None
+        self.body = None
+
+
 class Head(Mii):
-    def __init__(self, shape, blush, wrinkle, color):
+    def __init__(self, shape, blush, wrinkle):
         self.shape = shape
         self.blush = blush
         self.wrinkle = wrinkle
@@ -74,23 +87,7 @@ class Body(Mii):
         self.weight = weight
 
 
-#MII MAKER CLASS
 
-class Mii:
-    def __init__(self, name, gender, fav_color, color):
-        self.name = name
-        self.gender = gender
-        self.fav_color = fav_color
-        self.color = color
-
-        self.head = None
-        self.hair = None
-        self.eyebrows = None
-        self.mouth = None
-        self.glasses = None
-        self.mustache = None
-        self.beard = None
-        self.body = None
 
 
 def load_rows(path):

@@ -172,22 +172,29 @@ def build_mii(path):
     name = input("What is the Mii's name? ")
     mii = Mii(name)
 
-    mii.head     = choose(rows, "head",     make_head)
-    mii.hair     = choose(rows, "hair",     make_hair)
+    mii.head     = choose(rows, "head", make_head)
+    mii.hair     = choose(rows, "hair", make_hair)
     mii.eyebrows = choose(rows, "eyebrows", make_eyebrows)
-    mii.mouth    = choose(rows, "mouth",    make_mouth)
-    mii.glasses  = choose(rows, "glasses",  make_glasses,  allow_none=True)
+    mii.mouth    = choose(rows, "mouth", make_mouth)
+    mii.glasses  = choose(rows, "glasses", make_glasses,  allow_none=True)
     mii.mustache = choose(rows, "mustache", make_mustache, allow_none=True)
-    mii.beard    = choose(rows, "beard",    make_beard,    allow_none=True)
-    mii.body     = choose(rows, "body",     make_body)
+    mii.beard    = choose(rows, "beard", make_beard,    allow_none=True)
+    mii.body     = choose(rows, "body", make_body)
     return mii
 
 
 def show_mii(mii):
-    print()
     print('Mii name:', mii.name)
-    print('head', mii.head)
+    print('Head', mii.head)
+    print('Hair', mii.hair)
+    print('Eyebrows', mii.eyebrows)
+    print('mouth', mii.mouth)
+    print('Glasses', mii.glasses)
+    print('Mustache', mii.mustache)
+    print('Beard', mii.beard)
+    print('Body', mii.body)
 
 
-mii = build_mii('miiData.csv')
+
+mii = build_mii('MiiData.csv')
 show_mii(mii)

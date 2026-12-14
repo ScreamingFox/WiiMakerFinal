@@ -2,8 +2,26 @@ import csv;
 
 #MII MAKER CLASS
 
+def int_or(value, defalut=0):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return defalut
+
+def boot_or(value, default=False):
+    if value in (None, ''):
+        return default
+    return str(value).strip.lower() in ('true', '1', 'yes', 'y')
+
+def none_if_blank(value):
+    return value if value not in (None, "") else None
+
+
+
+
+
 class Mii:
-    def __init__(self, name, gender, fav_color, color):
+    def __init__(self, name, gender=None, fav_color=None, color=None):
         self.name = name
         self.gender = gender
         self.fav_color = fav_color
@@ -30,6 +48,7 @@ class Hair(Mii):
         self.shape = shape
         self.flipped = flipped
         self.color = color
+
 class Eyebrows(Hair):
     def __init__(self, shape, height, separation, rotation, size, thickness, color):
         super.__init__(color)
@@ -39,15 +58,18 @@ class Eyebrows(Hair):
         self.rotation = rotation
         self.size = size
         self.thickness = thickness
+
 class FacialHair(Hair):
     def __init__(self, color):
         super().__init__(color)
+
 class Mustache(FacialHair):
     def __init__(self, style, color, height, size):
         super().__init__(color)
         self.style = style
         self.height = height
         self.size = size
+        
 class Beard(FacialHair):
     def __init__(self, style, color):
         super().__init__(color)

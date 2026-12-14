@@ -1,9 +1,10 @@
+import os
 import csv;
-
+import random
 #MII MAKER CLASS
 
 class Mii:
-    def __init__(self, name, gender, fav_color, color):
+    def __init__(self, name, gender=None, fav_color=None, color=None):
         self.name = name
         self.gender = gender
         self.fav_color = fav_color
@@ -12,6 +13,8 @@ class Mii:
         self.head = None
         self.hair = None
         self.eyebrows = None
+        self.eyes = None
+        self.nose = None
         self.mouth = None
         self.glasses = None
         self.mustache = None
@@ -39,7 +42,7 @@ class Hair(Mii):
     
 class Eyebrows(Hair):
     def __init__(self, shape, height, separation, rotation, size, thickness, color):
-        super.__init__(color)
+        super().__init__(color)
         self.shape = shape
         self.height = height
         self.separation = separation
@@ -74,9 +77,9 @@ class Beard(FacialHair):
 
 class Glasses(Mii):
     def __init__(self, style, height, fav_color, size):
-        super().__init__(fav_color)
         self.style = style
         self.height = height
+        self.fav_color = fav_color
         self.size = size
 
     def __str__(self):
@@ -97,8 +100,8 @@ class Eyes(Mii):
     
 class Nose(Mii):
     def __init__(self, style, color, height, size):
-        super().__init__(color)
         self.style = style
+        self.color = color
         self.height = height
         self.size = size
 
@@ -126,8 +129,29 @@ class Body(Mii):
 
 
 def load_rows(path):
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    full_path = os.path.join(base_dir, path)
+    with open(full_path, newline="") as f:
+        raw = [row for row in csv.reader(f) if any(cell.strip() for cell in row)]
+
+    parts = [
+        "color",
+        "hair",
+        "head",
+        "blush",
+        "wrinkle",
+        "skin_color",
+        "eyes",
+        "mouth",
+        "glasses",
+    ]
+    rows = []
+    for i in range(min(len(raw), len(parts))):
+        for item in raw[i]:
+            val = item.strip().strip("'")
+            if val != "":
+                rows.append({"part": parts[i], "shape": val, "style": val})
+    return rows
 
 
 def rows_for(rows, part_name):
@@ -137,35 +161,48 @@ def rows_for(rows, part_name):
             result.append(row)
     return result
 
+def make_value(row):
+    return row["style"]
 
 def make_head(row):
-    return Head(row['shape'], row["color"])
+    return Head(row['shape'], None, None)
 
 def make_hair(row):
-    return Hair(row['shape'], row["color"])
+    return Hair(None, row["shape"], False)
 
 def make_eyebrows(row):
-    return Eyebrows(row["style"], row["color"])
+    return Eyebrows(row["style"], 0, 0, 0, 0, 0, None)
 
 def make_eyes(row):
-    return Eyes(row['style'], row['color'])
+    return Eyes(row['style'], None, 0, 0, 0, 0, 0)
+
+def make_nose(row):
+    return Nose(row['style'], None, 0, 0)
 
 def make_mouth(row):
-    return Mouth(row["style"])
+    return Mouth(row["style"], 0, 0, 0)
 
 def make_glasses(row):
-    return Mouth(row['style'])
+    return Mouth(row['style'], 0, None, 0)
 
 def make_mustache(row):
-    return Mustache(row['style'], row['color'])
+    return Mustache(row['style'], None, 0, 0)
 
 def make_beard(row):
-    return Beard(row['style'], row['color'])
+    return Beard(row['style'], None)
 
 def make_body(row):
     return Body(int(row['height']), int(row['weight']))
 
-
+def pick_number(prompt, min_val=1, max_val=10):
+    while True:
+        try:
+            val = int(input(f"{prompt} ({min_val}-{max_val}): "))
+            if min_val <= val <= max_val:
+                return val
+            print(f"  Enter a number between {min_val} and {max_val}.")
+        except ValueError:
+            print("  Please type a number.")
 
 def choose(rows, part_name, make_function, allow_none=False):
     options = rows_for(rows, part_name)
@@ -202,13 +239,29 @@ def build_mii(path):
     rows = load_rows(path)
 
     name = input("What is the Mii's name? ")
-    mii = Mii(name)
+    gender = input("What is the Mii's gender? ")
+    mii = Mii(name, gender)
 
-    mii.head     = choose(rows, "head",     make_head)
-    mii.hair     = choose(rows, "hair",     make_hair)
+    mii.fav_color = choose(rows, "color", make_value)
+    mii.color = choose(rows, "skin_color", make_value)
+
+
+
+    mii.head = choose(rows, "head", make_head)
+    if mii.head:
+        mii.head.blush = choose(rows, "blush", make_value)
+        mii.head.wrinkle = choose(rows, "wrinkle", make_value)
+
+    mii.hair = choose(rows, "hair", make_hair)
+    if mii.hair:
+        mii.hair.color = choose(rows, "color", make_value)
+        flip = input("Flip hair? (y/n): ").strip().lower()
+        mii.hair.flipped = flip == "y"
     mii.eyebrows = choose(rows, "eyebrows", make_eyebrows)
     mii.mouth    = choose(rows, "mouth",    make_mouth)
-    mii.glasses  = choose(rows, "glasses",  make_glasses,  allow_none=True)
+    mii.glasses = choose(rows, "glasses", make_glasses, allow_none=True)
+    if mii.glasses:
+        mii.glasses.fav_color = mii.fav_color
     mii.mustache = choose(rows, "mustache", make_mustache, allow_none=True)
     mii.beard    = choose(rows, "beard",    make_beard,    allow_none=True)
     mii.body     = choose(rows, "body",     make_body)
@@ -218,8 +271,13 @@ def build_mii(path):
 def show_mii(mii):
     print()
     print('Mii name:', mii.name)
-    print('head', mii.head)
+    print('Gender:', mii.gender)
+    print('Favorite color:', mii.fav_color)
+    print('Skin color:', mii.color)
+    print('Head:', mii.head)
+    print('Hair:', mii.hair, f"(flipped: {mii.hair.flipped})" if mii.hair else "")
+    print('Mouth:', mii.mouth)
+    print('Glasses:', mii.glasses)
 
-
-mii = build_mii('MiiData.csv')
+mii = build_mii('MiiCustomzations.csv')
 show_mii(mii)

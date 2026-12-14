@@ -24,12 +24,19 @@ class Head(Mii):
         self.shape = shape
         self.blush = blush
         self.wrinkle = wrinkle
-
+    
+    def __str__(self):
+        return f"{self.shape} (blush: {self.blush}, wrinkle: {self.wrinkle})"
+    
 class Hair(Mii):
-    def __init__(self, shape, flipped, color):
+    def __init__(self, color, shape=None, flipped=False):
+        self.color = color
         self.shape = shape
         self.flipped = flipped
-        self.color = color
+
+    def __str__(self):
+        return f"{self.shape} ({self.color})"
+    
 class Eyebrows(Hair):
     def __init__(self, shape, height, separation, rotation, size, thickness, color):
         super.__init__(color)
@@ -39,19 +46,31 @@ class Eyebrows(Hair):
         self.rotation = rotation
         self.size = size
         self.thickness = thickness
+
+    def __str__(self):
+        return f"{self.shape} ({self.color})"
+    
 class FacialHair(Hair):
     def __init__(self, color):
         super().__init__(color)
+
 class Mustache(FacialHair):
     def __init__(self, style, color, height, size):
         super().__init__(color)
         self.style = style
         self.height = height
         self.size = size
+
+    def __str__(self):
+        return f"{self.style} ({self.color})"
+        
 class Beard(FacialHair):
     def __init__(self, style, color):
         super().__init__(color)
         self.style = style
+
+    def __str__(self):
+        return f"{self.style} ({self.color})"
 
 class Glasses(Mii):
     def __init__(self, style, height, fav_color, size):
@@ -59,6 +78,10 @@ class Glasses(Mii):
         self.style = style
         self.height = height
         self.size = size
+
+    def __str__(self):
+        return f"{self.style} ({self.fav_color})"
+
 class Eyes(Mii):
     def __init__(self, style, color, height, separation, rotation, size, thickness):
         self.style = style
@@ -68,12 +91,20 @@ class Eyes(Mii):
         self.rotation = rotation
         self.size = size
         self.thickness = thickness
+
+    def __str__(self):
+        return f"{self.style} ({self.color})"
+    
 class Nose(Mii):
     def __init__(self, style, color, height, size):
         super().__init__(color)
         self.style = style
         self.height = height
         self.size = size
+
+    def __str__(self):
+        return f"{self.style} ({self.color})"
+    
 class Mouth(Mii):
     def __init__(self, style, height, size, thickness):
         self.style = style
@@ -81,12 +112,16 @@ class Mouth(Mii):
         self.size = size
         self.thickness = thickness
 
+    def __str__(self):
+        return self.style
+    
 class Body(Mii):
     def __init__(self, height, weight):
         self.height = height
         self.weight = weight
 
-
+    def __str__(self):
+        return f"height: {self.height}, weight: {self.weight}"
 
 
 
@@ -186,5 +221,5 @@ def show_mii(mii):
     print('head', mii.head)
 
 
-mii = build_mii('miiData.csv')
+mii = build_mii('MiiData.csv')
 show_mii(mii)
